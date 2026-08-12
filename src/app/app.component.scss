@@ -1,14 +1,14 @@
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f9fafb;
+:host {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh;
+  width: 100%;
 }
 
-main {
-  max-width: 800px;
+.content-container {
+  max-width: 900px;
+  width: 100%;
   margin: 20px auto;
-  padding: 20px;
-  background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 0 20px;
+  box-sizing: border-box;
 }

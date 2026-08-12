@@ -6,8 +6,8 @@ import { Component } from '@angular/core';
 })
 export class UserProfileComponent {
   usuario = {
-    nombre: 'Carlos López',
-    email: 'carlos@example.com',
+    nombre: 'Esteban Maldonado',
+    email: 'esteban@gmail.com',
     rol: 'Estudiante'
   };
 }
