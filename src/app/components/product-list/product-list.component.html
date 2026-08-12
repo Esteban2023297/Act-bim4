@@ -1,0 +1,11 @@
+<section>
+  <h2>Catálogo de Productos</h2>
+  <ul>
+    @for (prod of productos; track prod.id) {
+      <li>
+        <strong>{{ prod.nombre }}</strong> - ${{ prod.precio }}
+        <span>({{ prod.disponible ? 'Disponible' : 'Agotado' }})</span>
+      </li>
+    }
+  </ul>
+</section>

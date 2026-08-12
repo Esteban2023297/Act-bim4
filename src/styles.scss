@@ -1,0 +1,8 @@
+/* You can add global styles to this file, and also import other style files */
+/* Obliga a los componentes de Angular a ocupar todo el ancho y alinearse verticalmente */
+app-header,
+app-body,
+app-footer {
+  display: block;
+  width: 100%;
+}
