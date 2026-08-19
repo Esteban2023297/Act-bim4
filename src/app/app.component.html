@@ -185,22 +185,63 @@
 </style>
 
 <main class="main">
-<!-- Header arriba de todo -->
-<app-header></app-header>
+<div class="container" style="padding: 40px; font-family: Arial, sans-serif; max-width: 400px; margin: auto;">
 
-<!-- Contenido central agrupado -->
-<main class="main-content">
-  <app-body></app-body>
-  <hr>
-  <app-product-list></app-product-list>
-  <hr>
-  <app-user-profile></app-user-profile>
-  <hr>
-  <app-api-status></app-api-status>
-</main>
+  <!-- ================= VISTA DE LOGIN ================= -->
+  <div *ngIf="currentView === 'login'" style="border: 1px solid #ccc; padding: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+    <h2 style="text-align: center; color: #333;">Iniciar Sesión</h2>
+    
+    <form (submit)="$event.preventDefault(); onLogin()">
+      <div style="margin-bottom: 15px;">
+        <label>Correo electrónico: </label><br>
+        <input type="email" [(ngModel)]="loginEmail" name="loginEmail" placeholder="ejemplo@correo.com" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+      <div style="margin-bottom: 20px;">
+        <label>Contraseña: </label><br>
+        <input type="password" [(ngModel)]="loginPass" name="loginPass" placeholder="********" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+      <button type="submit" style="width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Entrar</button>
+    </form>
+    
+    <p style="margin-top: 20px; text-align: center; font-size: 14px;">
+      ¿No tienes cuenta? <a href="#" (click)="$event.preventDefault(); currentView = 'register'" style="color: #007bff; text-decoration: none;">Regístrate aquí</a>
+    </p>
+  </div>
 
-<!-- Footer al final de todo -->
-<app-footer></app-footer>
+  <!-- ================= VISTA DE REGISTRO ================= -->
+  <div *ngIf="currentView === 'register'" style="border: 1px solid #ccc; padding: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+    <h2 style="text-align: center; color: #333;">Crear Cuenta</h2>
+    
+    <form (submit)="$event.preventDefault(); onRegister()">
+      <div style="margin-bottom: 15px;">
+        <label>Nombre completo: </label><br>
+        <input type="text" [(ngModel)]="regName" name="regName" placeholder="Tu nombre" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+      <div style="margin-bottom: 15px;">
+        <label>Correo electrónico: </label><br>
+        <input type="email" [(ngModel)]="regEmail" name="regEmail" placeholder="ejemplo@correo.com" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+      <div style="margin-bottom: 20px;">
+        <label>Contraseña: </label><br>
+        <input type="password" [(ngModel)]="regPass" name="regPass" placeholder="********" required style="width: 100%; padding: 10px; box-sizing: border-box; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+      <button type="submit" style="width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Registrarse</button>
+    </form>
+    
+    <p style="margin-top: 20px; text-align: center; font-size: 14px;">
+      ¿Ya tienes cuenta? <a href="#" (click)="$event.preventDefault(); currentView = 'login'" style="color: #007bff; text-decoration: none;">Inicia sesión</a>
+    </p>
+  </div>
+
+  <!-- ================= VISTA DE BIENVENIDA (TRAS LOGIN) ================= -->
+  <div *ngIf="currentView === 'welcome'" style="border: 1px solid #28a745; padding: 30px; border-radius: 8px; text-align: center; background: #f8f9fa; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+    <h2 style="color: #28a745; margin-top: 0;">¡Bienvenido, {{ loggedUser }}!</h2>
+    <p style="color: #555; margin: 15px 0;">Has iniciado sesión de forma exitosa en el sistema.</p>
+    <button (click)="logout()" style="margin-top: 15px; padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Cerrar Sesión</button>
+  </div>
+
+</div>
+
 </main>
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
